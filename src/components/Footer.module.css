@@ -1,0 +1,7 @@
+.footer {
+  background: var(--b2);
+  border-top: 1px solid rgba(26,111,212,.2);
+  text-align: center; padding: 2.5rem 1rem;
+  font-size: .78rem; color: var(--b6);
+}
+.footer strong { color: var(--b8); }

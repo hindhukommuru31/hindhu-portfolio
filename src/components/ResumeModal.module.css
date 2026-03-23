@@ -1,0 +1,98 @@
+.overlay {
+  display: flex; position: fixed; inset: 0;
+  background: rgba(2,13,26,.88); backdrop-filter: blur(14px);
+  z-index: 1000; align-items: center; justify-content: center;
+  padding: 1rem; animation: fO .25s ease;
+}
+@keyframes fO { from{opacity:0} to{opacity:1} }
+
+.box {
+  background: var(--b1); border: 1px solid rgba(26,111,212,.3); border-radius: 20px;
+  width: 100%; max-width: 800px; max-height: 92vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  box-shadow: 0 32px 80px rgba(2,13,26,.8), 0 0 0 1px rgba(56,189,248,.07);
+  animation: mSlide .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes mSlide { from{opacity:0;transform:scale(.93) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 1.5rem; background: var(--b2);
+  border-bottom: 1px solid rgba(26,111,212,.2); flex-shrink: 0;
+}
+.barL { display: flex; align-items: center; gap: 12px; }
+.ico {
+  width: 34px; height: 34px; border-radius: 8px; background: var(--b5);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ico svg { width: 16px; height: 16px; }
+.barTitle { font-size: .9rem; font-weight: 600; color: var(--white); }
+.barSub { font-size: .7rem; color: var(--b7); }
+.close {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(26,111,212,.3); background: rgba(10,45,92,.5);
+  color: var(--b7); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; transition: all .15s;
+}
+.close:hover { background: rgba(18,85,168,.5); color: var(--white); }
+
+.body { overflow-y: auto; flex: 1; padding: 2rem 2.25rem; }
+
+.rName { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; color: var(--white); margin-bottom: .4rem; }
+.rContact {
+  display: flex; flex-wrap: wrap; gap: .75rem; font-size: .8rem; color: var(--b7);
+  padding-bottom: 1.25rem; border-bottom: 1px solid rgba(56,189,248,.2); margin-bottom: 1.5rem;
+}
+.rContact a { color: var(--accent); }
+
+.rSec { margin-bottom: 1.5rem; }
+.rSecT {
+  font-size: .64rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--accent); border-bottom: 1px solid rgba(56,189,248,.13); padding-bottom: 5px; margin-bottom: .85rem;
+}
+.rComp { margin-bottom: 5px; font-size: .79rem; line-height: 1.5; }
+.rComp strong { color: var(--b9); }
+.rComp span { color: var(--b7); }
+.rExp { margin-bottom: 1.25rem; }
+.rExpHdr { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+.rRole { font-size: .88rem; font-weight: 600; color: var(--white); }
+.rDate { font-size: .74rem; color: var(--b6); }
+.rCo { font-size: .79rem; color: var(--accent); margin-bottom: 6px; }
+.rBuls { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.rBuls li { font-size: .79rem; color: var(--b8); padding-left: 1rem; position: relative; line-height: 1.6; }
+.rBuls li::before { content: '•'; position: absolute; left: 0; color: var(--b6); }
+.rStack { font-size: .71rem; color: var(--b6); font-style: italic; margin-top: 5px; }
+.rDeg { font-size: .88rem; font-weight: 600; color: var(--white); }
+.rSchool { font-size: .79rem; color: var(--accent); }
+.rDet { font-size: .74rem; color: var(--b6); }
+.rCert {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+  font-size: .79rem; font-weight: 600; color: var(--gold);
+  background: rgba(240,180,41,.08); border: 1px solid rgba(240,180,41,.25);
+  padding: 4px 12px; border-radius: 100px;
+}
+.rProj { margin-bottom: 1rem; }
+.rPt { font-size: .86rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+.rPd { font-size: .71rem; color: var(--b6); margin-bottom: 4px; }
+.rPdesc { font-size: .79rem; color: var(--b8); line-height: 1.6; }
+
+.foot {
+  padding: .9rem 1.5rem; border-top: 1px solid rgba(26,111,212,.2);
+  background: var(--b2); display: flex; justify-content: flex-end; gap: .75rem; flex-shrink: 0;
+}
+.mBtn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--sans); font-size: .8rem; font-weight: 600;
+  padding: 8px 18px; border-radius: 8px; cursor: pointer; border: none; transition: all .15s;
+}
+.mGhost { background: transparent; border: 1px solid rgba(26,111,212,.35); color: var(--b8); }
+.mGhost:hover { border-color: var(--b6); color: var(--white); background: rgba(10,45,92,.4); }
+.mSolid { background: var(--b6); color: white; text-decoration: none; }
+.mSolid:hover { background: var(--b5); }
+
+@media (max-width: 600px) {
+  .body { padding: 1.25rem; }
+  .rName { font-size: 1.6rem; }
+  .rContact { gap: .5rem; font-size: .75rem; }
+  .bar { padding: .9rem 1rem; }
+}
